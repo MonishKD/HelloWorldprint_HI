@@ -10,13 +10,13 @@ x-demo:
 
 services:
   frontend:
-    image: ghcr.io/monishkd/helloworldprint_hi-frontend:0586af10f17d851d41bce7547e1e38086f89b4be
+    image: ghcr.io/monishkd/helloworldprint_hi-frontend:dd1c5a4f17b8711496eb3948ea8c91b6b9e91324
     depends_on:
       backend:
         condition: service_healthy
 
   backend:
-    image: ghcr.io/monishkd/helloworldprint_hi-backend:0586af10f17d851d41bce7547e1e38086f89b4be
+    image: ghcr.io/monishkd/helloworldprint_hi-backend:dd1c5a4f17b8711496eb3948ea8c91b6b9e91324
     depends_on:
       db:
         condition: service_healthy

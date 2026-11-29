@@ -308,11 +308,33 @@ export function useLoad<T>(load: () => Promise<T>, deps: DependencyList) {
   return { data, error, reload };
 }
 
-/** Calls `tick` every few seconds (#273), so a dashboard picks up what others changed without a reload. */
-export function usePolling(tick: () => void, ms = 3000) {
+/**
+ * Calls `tick` every few seconds (#273), so a dashboard picks up what others changed without a reload.
+ * On the demo platform the whole group shares 1 vCPU, so polling stays light:
+ * - a hidden tab doesn't poll, and reloads as soon as it is shown again;
+ * - when `tick` returns a promise (useLoad's reload does), the next tick waits for it, so a slow server
+ *   is never sent a pile of requests that wait behind each other.
+ */
+export function usePolling(tick: () => unknown, ms = 5000) {
   useEffect(() => {
-    const id = setInterval(tick, ms);
-    return () => clearInterval(id);
+    let busy = false;
+    const done = () => {
+      busy = false;
+    };
+    const run = () => {
+      if (busy || document.visibilityState !== 'visible') return;
+      const pending = tick();
+      if (pending instanceof Promise) {
+        busy = true;
+        pending.then(done, done);
+      }
+    };
+    const id = setInterval(run, ms);
+    document.addEventListener('visibilitychange', run);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', run);
+    };
   }, [tick, ms]);
 }
 

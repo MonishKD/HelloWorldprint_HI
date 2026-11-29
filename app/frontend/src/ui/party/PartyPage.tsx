@@ -136,8 +136,8 @@ function PartyRoom() {
   const { code = '' } = useParams();
   const user = useUser();
   const { data: party, error, reload } = useLoad(() => getParty(code), [code]);
-  // A code that doesn't exist stops polling (no error every 2 seconds); "Try again" still reloads.
-  usePolling(error && !party ? doNothing : reload, 2000);
+  // A code that doesn't exist stops polling (no error every 3 seconds); "Try again" still reloads.
+  usePolling(error && !party ? doNothing : reload, 3000);
   const [actionError, setActionError] = useState('');
 
   /** Every party action: logged to the console like the rest of the app, then the room re-reads the party. */

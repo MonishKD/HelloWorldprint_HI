@@ -35,12 +35,17 @@ public class RestaurantRepository {
     }
 
     // Returns every restaurant, each with its menu.
+    // readOnly transaction: toRestaurant loads each menu while this query is still open, and inside a transaction
+    // that menu query reuses this connection. Without it, each request needs 2 pool connections at once, and 10
+    // requests at the same time take all 10 and wait for each other until they time out (load test, 50 students).
+    @Transactional(readOnly = true)
     public List<Restaurant> findAll() {
         String sql = "SELECT * FROM restaurants ORDER BY id";
         return jdbc.query(sql, (row, rowNumber) -> toRestaurant(row));
     }
 
-    // Returns the restaurant with this id, or null if there is none.
+    // Returns the restaurant with this id, or null if there is none. readOnly transaction: same reason as findAll.
+    @Transactional(readOnly = true)
     public Restaurant findById(String id) {
         String sql = "SELECT * FROM restaurants WHERE id = ?";
         List<Restaurant> found = jdbc.query(sql, (row, rowNumber) -> toRestaurant(row), Integer.parseInt(id));
