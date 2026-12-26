@@ -55,7 +55,9 @@ services:
             # The frontend's port, used to build the address the backend accepts requests from (CORS, see
             # app.cors.allowed-origin in application.properties). Must match the port the frontend is opened on.
             FRONTEND_PORT: ${FRONTEND_PORT:-5173}
-            STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_51UY9Mu4XMiLKPyxPI7sxO4T0bkJVnLROaeFNcLnCA8iLuYtjbcA62xFoFkbNCf2xHawPcwZMPtv10qxgy5U7O9gG000fPOtcwM}
+            # Your own Stripe TEST key, from the root .env. Never write a key in this file: the repo is public.
+            # Without one the app still starts, only card payments are refused.
+            STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_missing}
         ports:
             # Left side = the door on your computer, right side = the backend's port inside the container. check in .env
             # This is what lets your browser reach the backend at localhost:8080.
@@ -76,7 +78,7 @@ services:
             #the addresses te frontend calls the backend at, this runs in your BROWSER, not inside docker.
             # so its localhost and port is published for the backend, not the service name "backend"
             VITE_API_URL: ${VITE_API_URL:-http://localhost:${BACKEND_PORT:-8080}/api}
-            VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:-pk_test_51UY9Mu4XMiLKPyxP5H2SUexL0AS5t3vHtKJcN4UAl6l4VAmKsIGqqykn6sEcudtwg1K8p3FGUjkcZAyX0dFrCvaD00ynPblTtI}
+            VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:-}
 
         ports:
             # Left side = the door on your computer, right side = the frontend's port inside the container.

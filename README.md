@@ -7,7 +7,8 @@ couriers deliver, and an operator watches the platform. Each role has its own da
 
 ## Run it
 
-Needs only **Docker Desktop** (running) and **internet**. No `.env` to set up, everything is in `docker-compose.yml`.
+Needs only **Docker Desktop** (running) and **internet**. It starts without a `.env`; only card payments need one (see
+[Card payments](#card-payments-stripe-test-mode)).
 
 Tested on macOS 27.0 (Apple Silicon) with Docker Desktop 4.95.0 (Engine 29.8.2, Compose 5.6.0).
 
@@ -20,7 +21,6 @@ Tested on macOS 27.0 (Apple Silicon) with Docker Desktop 4.95.0 (Engine 29.8.2, 
 ```bash
 git clone https://github.com/MonishKD/HelloWorldprint_HI.git
 cd HelloWorldprint_HI
-git checkout phase3
 docker compose up --build
 ```
 
@@ -72,6 +72,17 @@ Every account uses the password **`demo123`**. Use a private window to be signed
 | `taqueria` | `demo123` | Taqueria Peel | closed |
 
 ## Card payments (Stripe test mode)
+
+Placing an order needs your own free Stripe **test** keys. Copy them from the
+[Stripe dashboard](https://dashboard.stripe.com/test/apikeys) into a file named `.env` next to `docker-compose.yml`, then run
+`docker compose up --build` again:
+
+```
+STRIPE_SECRET_KEY=sk_test_...
+VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...
+```
+
+Never commit `.env`. The other settings are explained in [README-dev.md](README-dev.md#docker-startup).
 
 | Card number | Expiry (MM/YY) | CVC | Result |
 |---|---|---|---|
